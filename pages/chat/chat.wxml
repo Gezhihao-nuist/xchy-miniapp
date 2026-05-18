@@ -1,0 +1,16 @@
+<navbar title="{{name}}" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="chat-body px">
+    <view class="cb-msg cb-left" wx:for="{{msgs}}" wx:key="id">
+      <view wx:if="{{item.from==='them'}}" class="cb-avatar" style="background:{{grad}};"><text class="cb-init">{{init}}</text></view>
+      <view wx:if="{{item.from==='me'}}" style="flex:1;"></view>
+      <view class="cb-bubble {{item.from==='them'?'cb-them':'cb-me'}}"><text>{{item.text}}</text></view>
+      <view wx:if="{{item.from==='me'}}"></view>
+    </view>
+  </view>
+  <view class="chat-bar">
+    <view class="cb-input-wrap"><input class="cb-input" placeholder="输入消息…" placeholder-style="color:#3A3840" value="{{input}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend"/></view>
+    <view class="btn btn-fill btn-sm" bindtap="onSend">发送</view>
+  </view>
+</view>

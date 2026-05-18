@@ -1,0 +1,28 @@
+<navbar title="地陪服务" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="hero-card card-raised mx mt-24" style="padding:36rpx;text-align:center;">
+    <text class="t-lg t-bold" style="display:block;margin-bottom:8rpx;">线下真实陪伴</text>
+    <text class="t-dim t-sm">五层安全监管 &middot; 全程记录仪 &middot; 实时定位</text>
+  </view>
+  <scroll-view scroll-x class="filter-row px mt-24" show-scrollbar="{{false}}">
+    <view class="chip {{!cat?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="">全部</view>
+    <view class="chip {{cat==='社交'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="社交">社交搭子</view>
+    <view class="chip {{cat==='生活'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="生活">生活陪伴</view>
+    <view class="chip {{cat==='节日'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="节日">节日专属</view>
+    <view class="chip {{cat==='高端'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="高端">高端定制</view>
+  </scroll-view>
+  <view class="lc-list px mt-16">
+    <view class="lc card anim-appear" wx:for="{{list}}" wx:key="id" style="animation-delay:{{index*0.05}}s;" bindtap="onTap" data-id="{{item.id}}">
+      <view class="lc-top">
+        <view class="lc-icon" style="background:{{item.iconBg}};"><view class="lc-shape-{{item.iconShape}}"></view></view>
+        <view class="lc-body">
+          <view class="lc-row"><text class="lc-name">{{item.name}}</text><text wx:if="{{item.badge}}" class="lc-badge">{{item.badge}}</text></view>
+          <text class="lc-desc t-dim t-sm">{{item.desc}}</text>
+        </view>
+        <view class="lc-price"><text class="lc-amt t-warm">¥{{item.price}}</text><text class="lc-unit t-faint t-sm">{{item.unit}}</text></view>
+      </view>
+      <view class="lc-safety"><text class="lc-sf">· 全程记录仪</text><text class="lc-sf">· 实时定位</text><text class="lc-sf">· 五层监管</text></view>
+    </view>
+  </view>
+</view>

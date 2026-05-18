@@ -1,0 +1,50 @@
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="nav px">
+    <view class="nav-back" bindtap="onBack" wx:if="{{false}}"><text></text></view>
+    <text class="t-xl">陪玩服务</text>
+    <view style="width:72rpx;"></view>
+  </view>
+
+  <scroll-view scroll-x class="filter-row px mt-24" show-scrollbar="{{false}}">
+    <view class="chip {{!cat?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="">全部</view>
+    <view class="chip {{cat==='王者陪'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="王者陪">王者陪</view>
+    <view class="chip {{cat==='声优陪'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="声优陪">声优陪</view>
+    <view class="chip {{cat==='树洞陪'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="树洞陪">树洞陪</view>
+    <view class="chip {{cat==='实习陪'?'chip-on':'chip-off'}}" bindtap="onCat" data-cat="实习陪">新人体验</view>
+  </scroll-view>
+
+  <scroll-view scroll-x class="filter-row px" show-scrollbar="{{false}}" style="padding-top:0;">
+    <view class="chip {{!game?'chip-on':'chip-off'}}" bindtap="onGame" data-game="">全部游戏</view>
+    <view class="chip {{game===g?'chip-on':'chip-off'}}" wx:for="{{games}}" wx:key="*this" bindtap="onGame" data-game="{{item}}">{{item}}</view>
+  </scroll-view>
+
+  <view class="plist px mt-16">
+    <view class="pli card anim-appear" wx:for="{{list}}" wx:key="id" style="animation-delay:{{index*0.04}}s;" bindtap="onTap" data-id="{{item.id}}">
+      <view class="pli-left">
+        <view class="pli-avatar" style="background:{{item.grad}};">
+          <text class="pli-initial">{{item.init}}</text>
+          <view wx:if="{{item.online}}" class="pli-dot"></view>
+        </view>
+      </view>
+      <view class="pli-mid">
+        <view class="pli-row">
+          <text class="pli-name">{{item.name}}</text>
+          <text class="pli-badge" style="color:{{item.badgeColor}};">{{item.badge}}</text>
+        </view>
+        <view class="pli-tags">
+          <text class="pli-tag" wx:for="{{item.games}}" wx:key="*this" wx:for-item="g">{{g}}</text>
+        </view>
+        <text class="pli-rank t-dim t-sm">排名 {{item.rank}}</text>
+        <text class="pli-desc t-faint t-sm">{{item.desc}}</text>
+      </view>
+      <view class="pli-right">
+        <text class="pli-price t-warm">¥{{item.price}}</text>
+        <text class="pli-unit t-faint t-sm">{{item.unit}}</text>
+        <text class="pli-rating t-dim t-sm">★ {{item.rating}}</text>
+        <text class="pli-orders t-faint t-sm">{{item.orders}}单</text>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!list.length}}" style="text-align:center;padding:160rpx 0;"><text class="t-dim">暂无符合条件的主播</text></view>
+</view>

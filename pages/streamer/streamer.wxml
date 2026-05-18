@@ -1,0 +1,31 @@
+<navbar title="主播详情" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="sd-hero card-raised mx mt-24" style="padding:48rpx 32rpx 36rpx;display:flex;flex-direction:column;align-items:center;">
+    <view class="sdh-avatar" style="background:{{s.grad}};"><text class="sdh-init">{{s.init}}</text></view>
+    <view wx:if="{{s.online}}" class="sdh-dot"></view>
+    <text class="sd-name t-xl" style="margin-top:20rpx;">{{s.name}}</text>
+    <text class="sd-tag" style="color:{{s.badgeColor}};font-size:22rpx;margin-top:8rpx;">{{s.badge}} &middot; {{s.tag}}</text>
+    <view class="sd-stats" style="margin-top:14rpx;display:flex;gap:14rpx;font-size:22rpx;">
+      <text class="t-dim">★ {{s.rating}}</text><text class="t-faint">|</text><text class="t-dim">{{s.orders}}单</text><text class="t-faint">|</text><text class="t-dim">{{s.voice}}</text>
+    </view>
+  </view>
+  <view class="sd-section px mt-24">
+    <text class="t-faint t-caps" style="margin-bottom:12rpx;display:block;">擅长游戏</text>
+    <view class="sd-tags"><text class="sd-tag" wx:for="{{s.games}}" wx:key="*this">{{item}}</text></view>
+  </view>
+  <view class="sd-section px mt-24">
+    <text class="t-faint t-caps" style="margin-bottom:12rpx;display:block;">个人介绍</text>
+    <text class="t-dim" style="font-size:26rpx;line-height:1.7;">{{s.desc}}</text>
+  </view>
+  <view class="sd-section px mt-24">
+    <text class="t-faint t-caps" style="margin-bottom:12rpx;display:block;">服务项目</text>
+    <view class="sd-plist card">
+      <view class="sdpl-item {{selIdx===i?'sdpl-on':''}}" wx:for="{{s.services}}" wx:key="name" bindtap="onSel" data-idx="{{i}}">
+        <text class="sdpl-name">{{item.name}}</text>
+        <text class="sdpl-price t-warm">¥{{item.price}}<text class="t-faint t-sm"> {{item.unit}}</text></text>
+      </view>
+    </view>
+  </view>
+  <view class="bottom"><view class="bottom-left"><text class="t-warm t-xl">¥{{sel?sel.price:'--'}}</text></view><view class="btn btn-fill bottom-btn" bindtap="onOrder">预约下单</view></view>
+</view>

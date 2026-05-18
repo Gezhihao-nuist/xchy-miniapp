@@ -1,0 +1,49 @@
+<navbar title="我的钱包" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="wl-hero card-raised mx mt-24" style="padding:44rpx 32rpx;text-align:center;background:linear-gradient(135deg,rgba(212,167,106,0.08),rgba(28,26,34,0.9));border:1rpx solid rgba(212,167,106,0.10);">
+    <text class="t-dim t-sm" style="display:block;margin-bottom:8rpx;">账户余额</text>
+    <text class="t-3xl t-warm">¥{{balance.toFixed(2)}}</text>
+    <view class="wl-actions mt-24">
+      <view class="btn btn-fill btn-sm" bindtap="onTopup">充值</view>
+      <view class="btn btn-outline btn-sm" bindtap="onWithdraw">提现</view>
+    </view>
+  </view>
+
+  <view class="wl-card card mx mt-16" style="padding:0;">
+    <text class="t-faint t-caps" style="display:block;padding:22rpx 28rpx 8rpx;">支付方式</text>
+    <view class="wl-row" bindtap="onPayMethod" data-m="wechat">
+      <view class="wl-row-left">
+        <view class="wl-pm-icon wl-pm-wechat"></view>
+        <text>微信支付</text>
+      </view>
+      <text class="wl-check {{payMethod==='wechat'?'wl-check-on':''}}">✓</text>
+    </view>
+    <view class="wl-row" bindtap="onPayMethod" data-m="alipay">
+      <view class="wl-row-left">
+        <view class="wl-pm-icon wl-pm-alipay"></view>
+        <text>支付宝</text>
+      </view>
+      <text class="wl-check {{payMethod==='alipay'?'wl-check-on':''}}">✓</text>
+    </view>
+    <view class="wl-row" bindtap="onPayMethod" data-m="card">
+      <view class="wl-row-left">
+        <view class="wl-pm-icon wl-pm-card"></view>
+        <text>银行卡</text>
+      </view>
+      <text class="wl-check {{payMethod==='card'?'wl-check-on':''}}">✓</text>
+    </view>
+  </view>
+
+  <view class="wl-card card mx mt-16" style="padding:0;">
+    <text class="t-faint t-caps" style="display:block;padding:22rpx 28rpx 8rpx;">最近交易</text>
+    <view class="wl-row" wx:for="{{txns}}" wx:key="id">
+      <view>
+        <text style="display:block;font-size:26rpx;">{{item.title}}</text>
+        <text class="t-faint t-sm">{{item.time}}</text>
+      </view>
+      <text class="{{item.type==='in'?'t-warm':'t-dim'}}" style="font-size:28rpx;font-weight:600;">{{item.type==='in'?'+':'-'}}¥{{item.amount}}</text>
+    </view>
+    <view wx:if="{{!txns.length}}" class="wl-row"><text class="t-dim">暂无交易记录</text></view>
+  </view>
+</view>

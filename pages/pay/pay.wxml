@@ -1,0 +1,59 @@
+<navbar title="{{isTopup ? '充值' : '确认支付'}}" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <!-- 充值模式 -->
+  <block wx:if="{{isTopup}}">
+    <view class="pay-card card-raised mx mt-24" style="padding:32rpx;">
+      <text class="t-lg t-bold" style="display:block;margin-bottom:24rpx;">充值金额</text>
+      <view class="pay-amount-row">
+        <text class="pay-currency">¥</text>
+        <input class="pay-amount-input" type="digit" placeholder="0" placeholder-style="color:#3A3840" value="{{amount?amount:''}}" bindinput="onAmount" focus/>
+      </view>
+      <view class="pay-presets mt-24">
+        <view class="chip {{amount===50?'chip-on':'chip-off'}}" bindtap="onPreset" data-v="50">50元</view>
+        <view class="chip {{amount===100?'chip-on':'chip-off'}}" bindtap="onPreset" data-v="100">100元</view>
+        <view class="chip {{amount===200?'chip-on':'chip-off'}}" bindtap="onPreset" data-v="200">200元</view>
+        <view class="chip {{amount===500?'chip-on':'chip-off'}}" bindtap="onPreset" data-v="500">500元</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 支付模式 -->
+  <block wx:else>
+    <view class="pay-card card-raised mx mt-24" style="padding:32rpx;">
+      <text class="t-dim t-sm" style="display:block;margin-bottom:4rpx;">支付金额</text>
+      <text class="t-3xl t-warm">¥{{amount}}</text>
+      <view class="pay-service mt-16">
+        <text class="t-dim t-sm">{{serviceName}}</text>
+        <text class="t-dim t-sm">{{provider}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 支付方式 -->
+  <view class="pay-card card mx mt-16" style="padding:0;">
+    <text class="t-faint t-caps" style="display:block;padding:22rpx 28rpx 8rpx;">支付方式</text>
+    <view class="pm-row {{method==='wechat'?'pm-on':''}}" bindtap="onMethod" data-m="wechat">
+      <view class="pm-left"><view class="pm-icon" style="background:#07C160;"></view><text>微信支付</text></view>
+      <view class="pm-radio {{method==='wechat'?'pm-radio-on':''}}"></view>
+    </view>
+    <view class="pm-row {{method==='alipay'?'pm-on':''}}" bindtap="onMethod" data-m="alipay">
+      <view class="pm-left"><view class="pm-icon" style="background:#1677FF;"></view><text>支付宝</text></view>
+      <view class="pm-radio {{method==='alipay'?'pm-radio-on':''}}"></view>
+    </view>
+    <view class="pm-row {{method==='balance'?'pm-on':''}}" bindtap="onMethod" data-m="balance">
+      <view class="pm-left"><view class="pm-icon" style="background:#D4A76A;"></view><text>余额支付（余额 ¥{{balance}}）</text></view>
+      <view class="pm-radio {{method==='balance'?'pm-radio-on':''}}"></view>
+    </view>
+  </view>
+
+  <view class="px mt-32">
+    <view class="btn btn-fill" style="width:100%;" bindtap="onPay">
+      {{isTopup ? '确认充值' : '立即支付 ¥' + amount}}
+    </view>
+  </view>
+
+  <view style="text-align:center;padding:20rpx;">
+    <text class="t-faint t-sm">支付由星宸互娱安全监管体系保护</text>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/game/game",
+    "pages/companion/companion",
+    "pages/local/local",
+    "pages/streamer/streamer",
+    "pages/order/order",
+    "pages/mine/mine",
+    "pages/messages/messages",
+    "pages/search/search",
+    "pages/chat/chat",
+    "pages/orders/orders",
+    "pages/rating/rating",
+    "pages/settings/settings",
+    "pages/wallet/wallet",
+    "pages/pay/pay"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0D0C12",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0D0C12",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#5A5752",
+    "selectedColor": "#D4A76A",
+    "backgroundColor": "#16141C",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "images/home.png", "selectedIconPath": "images/home-active.png" },
+      { "pagePath": "pages/game/game", "text": "陪玩", "iconPath": "images/game.png", "selectedIconPath": "images/game-active.png" },
+      { "pagePath": "pages/messages/messages", "text": "消息", "iconPath": "images/msg.png", "selectedIconPath": "images/msg-active.png" },
+      { "pagePath": "pages/mine/mine", "text": "我的", "iconPath": "images/mine.png", "selectedIconPath": "images/mine-active.png" }
+    ]
+  },
+  "usingComponents": {
+    "navbar": "/components/navbar/navbar"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

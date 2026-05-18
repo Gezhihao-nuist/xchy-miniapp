@@ -1,0 +1,48 @@
+<navbar title="" />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="me-top">
+    <view class="meh-avatar" style="background:linear-gradient(135deg,#D4A76A,#C89858);">
+      <text class="meh-init">{{user.name[0]}}</text>
+    </view>
+    <text class="meh-name t-xl" style="margin-top:20rpx;">{{user.name}}</text>
+    <text class="meh-phone t-dim t-sm">{{user.phone}}</text>
+    <view class="chip chip-on" style="margin-top:12rpx;">Lv.{{user.level}}</view>
+  </view>
+
+  <view class="me-assets card-raised mx mt-24" style="padding:32rpx;">
+    <view class="mea-item" bindtap="goWallet"><text class="mea-val t-warm t-xl">{{user.balance.toFixed(2)}}</text><text class="mea-label t-faint t-sm">余额</text></view>
+    <view class="mea-sep"></view>
+    <view class="mea-item"><text class="mea-val t-xl">{{user.couponCount}}</text><text class="mea-label t-faint t-sm">优惠券</text></view>
+    <view class="mea-sep"></view>
+    <view class="mea-item"><text class="mea-val t-xl">{{user.companionHours}}</text><text class="mea-label t-faint t-sm">陪伴时长(h)</text></view>
+  </view>
+
+  <view class="me-card card mx mt-16">
+    <text class="me-label t-faint t-caps">我的订单</text>
+    <view class="me-grid">
+      <view class="meg-item" bindtap="goOrders"><text class="meg-num">{{user.orderCount}}</text><text class="meg-label t-faint t-sm">全部</text></view>
+      <view class="meg-item" bindtap="goOrders"><text class="meg-num">0</text><text class="meg-label t-faint t-sm">待确认</text></view>
+      <view class="meg-item" bindtap="goOrders"><text class="meg-num">1</text><text class="meg-label t-faint t-sm">进行中</text></view>
+      <view class="meg-item" bindtap="goOrders"><text class="meg-num">{{user.orderCount-1}}</text><text class="meg-label t-faint t-sm">已完成</text></view>
+    </view>
+  </view>
+
+  <view class="me-card card mx mt-16">
+    <view class="me-row" bindtap="goWallet"><text>我的钱包</text><text class="me-arrow t-faint">›</text></view>
+    <view class="me-row" bindtap="goCoupon"><text>优惠券</text><text class="me-arrow t-faint">›</text></view>
+    <view class="me-row" bindtap="goFav"><text>我的收藏</text><text class="me-arrow t-faint">›</text></view>
+    <view class="me-row" bindtap="goOrders"><text>陪伴记录</text><text class="me-arrow t-faint">›</text></view>
+  </view>
+
+  <view class="me-card card mx mt-16">
+    <view class="me-row" bindtap="goSettings"><text>设置</text><text class="me-arrow t-faint">›</text></view>
+    <view class="me-row" bindtap="goHelp"><text>帮助与反馈</text><text class="me-arrow t-faint">›</text></view>
+    <view class="me-row" bindtap="goAbout"><text>关于星宸互娱</text><text class="me-arrow t-faint">›</text></view>
+  </view>
+
+  <view style="text-align:center;padding:50rpx;">
+    <text class="t-faint t-sm" style="font-style:italic;display:block;margin-bottom:8rpx;">你无需表现完美，也能被温柔以待</text>
+    <text class="t-warm t-sm">星宸互娱</text>
+  </view>
+</view>

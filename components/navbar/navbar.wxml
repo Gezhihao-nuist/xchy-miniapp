@@ -1,0 +1,21 @@
+<!-- 通用导航栏组件 -->
+<view class="nb-wrap" style="padding-top:{{statusH}}px;">
+  <view class="nb-bar">
+    <view class="nb-left" wx:if="{{showBack}}">
+      <view class="nb-back" bindtap="onBack" hover-class="nb-back-hover">
+        <view class="nb-arrow"></view>
+      </view>
+    </view>
+    <view class="nb-left" wx:else>
+      <slot name="left"></slot>
+    </view>
+    <view class="nb-center">
+      <text class="nb-title">{{title}}</text>
+    </view>
+    <view class="nb-right">
+      <slot name="right"></slot>
+    </view>
+  </view>
+</view>
+<!-- 占位 -->
+<view style="height:{{totalH}}px;"></view>

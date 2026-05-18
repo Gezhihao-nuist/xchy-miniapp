@@ -1,0 +1,24 @@
+<navbar title="陪伴服务" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="hero-card card-raised mx mt-24" style="padding:36rpx;text-align:center;">
+    <text class="t-lg t-bold" style="display:block;margin-bottom:8rpx;">情绪安抚 &middot; 生活管家</text>
+    <text class="t-dim t-sm">覆盖你全部生活场景的温暖陪伴</text>
+  </view>
+  <view class="tab2 px mt-24">
+    <view class="tab2-item {{tab==='聊'?'tab2-on':''}}" bindtap="onTab" data-tab="聊">语音文字陪聊</view>
+    <view class="tab2-item {{tab==='管家'?'tab2-on':''}}" bindtap="onTab" data-tab="管家">生活管家陪伴</view>
+  </view>
+  <view class="svc-list px mt-16">
+    <view class="svc card anim-appear" wx:for="{{list}}" wx:key="id" style="animation-delay:{{index*0.05}}s;" bindtap="onTap" data-id="{{item.id}}">
+      <view class="svc-icon" style="background:{{item.iconBg}};">
+        <view class="svc-shape-{{item.iconShape}}"></view>
+      </view>
+      <view class="svc-body">
+        <view class="svc-row"><text class="svc-name">{{item.name}}</text><text wx:if="{{item.badge}}" class="svc-badge">{{item.badge}}</text></view>
+        <text class="svc-desc t-dim t-sm">{{item.desc}}</text>
+      </view>
+      <text class="svc-price t-warm">¥{{item.price}}</text>
+    </view>
+  </view>
+</view>

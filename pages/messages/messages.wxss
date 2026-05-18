@@ -1,0 +1,12 @@
+.nav{display:flex;align-items:center;justify-content:center;padding-top:80rpx;padding-bottom:12rpx;}
+.msg-item{display:flex;align-items:center;padding-top:24rpx;padding-bottom:24rpx;position:relative;}
+.msg-item:active{background:rgba(255,255,255,0.02);}
+.mi-avatar{width:100rpx;height:100rpx;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:20rpx;position:relative;flex-shrink:0;}
+.mi-init{font-size:32rpx;font-weight:600;color:#F2EEE8;}
+.mi-dot{position:absolute;bottom:2rpx;right:2rpx;width:18rpx;height:18rpx;background:#7DAA92;border-radius:50%;border:3rpx solid #0D0C12;}
+.mi-body{flex:1;min-width:0;}
+.mi-top{display:flex;justify-content:space-between;margin-bottom:6rpx;}
+.mi-name{font-size:28rpx;font-weight:600;}
+.mi-bottom{display:flex;justify-content:space-between;align-items:center;}
+.mi-preview{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;margin-right:12rpx;}
+.mi-badge{min-width:36rpx;height:36rpx;background:#C48B8B;border-radius:18rpx;font-size:20rpx;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 10rpx;flex-shrink:0;}

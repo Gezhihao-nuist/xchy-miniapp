@@ -1,0 +1,31 @@
+<navbar title="{{order.title}}" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="od-card card-raised mx mt-24" style="padding:32rpx;">
+    <view class="od-row"><text class="t-dim">服务项目</text><text class="t-bold">{{order.serviceName}}</text></view>
+    <view class="od-row"><text class="t-dim">服务方</text><text>{{order.provider}}</text></view>
+    <view class="od-row"><text class="t-dim">单价</text><text class="t-warm t-bold">¥{{order.price}} / {{order.unit}}</text></view>
+  </view>
+  <view class="od-card card mx mt-16" style="padding:28rpx;">
+    <view class="od-row"><text>数量</text>
+      <view class="stepper"><view class="st-btn" bindtap="dec">−</view><text class="st-val">{{qty}}</text><view class="st-btn" bindtap="inc">+</view></view>
+    </view>
+    <view class="od-row mt-24" bindtap="onCoupon"><text>优惠券</text>
+      <text wx:if="{{cp}}" class="t-warm">{{cp.name}}（−¥{{cp.amount}}）</text>
+      <text wx:else class="t-dim">{{cc}}张可用</text>
+    </view>
+  </view>
+  <view class="od-card card mx mt-16" style="padding:28rpx;">
+    <text class="t-faint t-caps" style="margin-bottom:12rpx;display:block;">备注</text>
+    <textarea class="od-remark" placeholder="想对TA说的话…" placeholder-style="color:#3A3840" value="{{remark}}" bindinput="onR" maxlength="200"/>
+    <text class="od-count t-faint t-sm">{{remark.length}}/200</text>
+  </view>
+  <view class="od-card card mx mt-16" style="padding:28rpx;">
+    <view class="od-row"><text class="t-dim">服务费</text><text>¥{{order.price}} × {{qty}}</text></view>
+    <view wx:if="{{cp}}" class="od-row mt-16"><text class="t-dim">优惠券</text><text class="t-warm">−¥{{cp.amount}}</text></view>
+    <view class="hr mt-16 mb-16"></view>
+    <view class="od-row"><text class="t-lg t-bold">合计</text><text class="t-xl t-warm">¥{{total}}</text></view>
+  </view>
+  <view style="text-align:center;padding:24rpx;"><text class="t-faint t-sm">本服务受星宸互娱安全监管体系保护</text></view>
+  <view class="bottom"><view><text class="t-xl t-warm">¥{{total}}</text></view><view class="btn btn-fill bottom-btn" bindtap="onSubmit">确认下单</view></view>
+</view>

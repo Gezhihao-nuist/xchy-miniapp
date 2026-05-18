@@ -1,0 +1,18 @@
+<navbar title="我的订单" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="tab3 px mt-16">
+    <view class="tab3-item {{tab==='all'?'tab3-on':''}}" bindtap="onTab" data-tab="all">全部</view>
+    <view class="tab3-item {{tab==='pending'?'tab3-on':''}}" bindtap="onTab" data-tab="pending">待确认</view>
+    <view class="tab3-item {{tab==='doing'?'tab3-on':''}}" bindtap="onTab" data-tab="doing">进行中</view>
+    <view class="tab3-item {{tab==='done'?'tab3-on':''}}" bindtap="onTab" data-tab="done">已完成</view>
+  </view>
+  <view class="px mt-24"><view class="od-card card mb-16" wx:for="{{filtered}}" wx:key="id" style="padding:24rpx;">
+    <view class="odc-top"><text class="odc-title t-bold">{{item.title}}</text><text class="odc-status" style="color:{{item.statusColor}};">{{item.statusText}}</text></view>
+    <view class="odc-row mt-12"><text class="t-dim t-sm">服务方</text><text>{{item.provider}}</text></view>
+    <view class="odc-row"><text class="t-dim t-sm">时间</text><text>{{item.time}}</text></view>
+    <view class="odc-row mt-12"><text></text><text class="t-warm t-bold" style="font-size:30rpx;">¥{{item.price}}</text></view>
+    <view class="odc-actions mt-16" wx:if="{{item.status==='done' && !item.rated}}"><view class="btn btn-outline btn-sm" bindtap="onRate" data-id="{{item.id}}">评价</view></view>
+  </view></view>
+  <view wx:if="{{!filtered.length}}" style="text-align:center;padding:120rpx 0;"><text class="t-dim">暂无订单</text></view>
+</view>

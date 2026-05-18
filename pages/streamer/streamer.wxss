@@ -1,0 +1,15 @@
+/* ── 主播 ── */
+.sd-hero{position:relative;}
+.sdh-avatar{width:130rpx;height:130rpx;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;}
+.sdh-init{font-size:44rpx;font-weight:600;color:#F2EEE8;}
+.sdh-dot{position:absolute;bottom:8rpx;right:42rpx;width:20rpx;height:20rpx;background:#7DAA92;border-radius:50%;border:3rpx solid #26242E;}
+.sd-tags{display:flex;gap:10rpx;flex-wrap:wrap;}
+.sd-tag{font-size:22rpx;color:#D4A76A;background:rgba(212,167,106,0.08);padding:8rpx 20rpx;border-radius:100rpx;}
+.sd-plist{border-radius:24rpx;overflow:hidden;}
+.sdpl-item{display:flex;justify-content:space-between;align-items:center;padding:26rpx 26rpx;border-bottom:1rpx solid rgba(255,255,255,0.04);}
+.sdpl-item:last-child{border:none;}
+.sdpl-on{background:rgba(212,167,106,0.04);}
+.sdpl-name{font-size:26rpx;}
+.sdpl-price{font-size:28rpx;font-weight:600;}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18rpx 32rpx calc(env(safe-area-inset-bottom)+18rpx);background:rgba(13,12,18,0.95);backdrop-filter:blur(30rpx);-webkit-backdrop-filter:blur(30rpx);border-top:1rpx solid rgba(255,255,255,0.04);}
+.bottom-btn{padding:0 56rpx;}

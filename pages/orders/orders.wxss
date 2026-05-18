@@ -1,0 +1,9 @@
+.nav{display:flex;align-items:center;justify-content:center;padding-top:80rpx;padding-bottom:12rpx;}
+.tab3{display:flex;}
+.tab3-item{flex:1;text-align:center;padding:20rpx 0;font-size:24rpx;color:#5A5752;border-bottom:2rpx solid rgba(255,255,255,0.04);}
+.tab3-on{color:#D4A76A;border-bottom-color:#D4A76A;font-weight:600;}
+.odc-top{display:flex;justify-content:space-between;align-items:center;}
+.odc-title{font-size:28rpx;}
+.odc-status{font-size:22rpx;}
+.odc-row{display:flex;justify-content:space-between;padding:6rpx 0;font-size:26rpx;}
+.odc-actions{display:flex;justify-content:flex-end;}

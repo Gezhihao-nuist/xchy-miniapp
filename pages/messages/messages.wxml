@@ -1,0 +1,17 @@
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="nav px"><text class="t-xl">消息</text></view>
+  <view class="msg-list mt-24" wx:if="{{msgs.length}}">
+    <view class="msg-item px" wx:for="{{msgs}}" wx:key="id" bindtap="onTap" data-id="{{item.id}}">
+      <view class="mi-avatar" style="background:{{item.grad}};">
+        <text class="mi-init">{{item.init}}</text>
+        <view wx:if="{{item.online}}" class="mi-dot"></view>
+      </view>
+      <view class="mi-body">
+        <view class="mi-top"><text class="mi-name">{{item.name}}</text><text class="mi-time t-faint t-sm">{{item.time}}</text></view>
+        <view class="mi-bottom"><text class="mi-preview t-dim t-sm">{{item.lastMsg}}</text><view wx:if="{{item.unread}}" class="mi-badge">{{item.unread>99?'99+':item.unread}}</view></view>
+      </view>
+    </view>
+  </view>
+  <view wx:else style="text-align:center;padding:200rpx 0;"><text class="t-dim">暂无消息</text></view>
+</view>

@@ -1,0 +1,32 @@
+.nb-wrap {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(13,12,18,0.95);
+  backdrop-filter: blur(30rpx);
+  -webkit-backdrop-filter: blur(30rpx);
+}
+.nb-bar {
+  height: 88rpx;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  padding: 0 24rpx;
+}
+.nb-left, .nb-right {
+  width: 120rpx; flex-shrink: 0;
+}
+.nb-right { display: flex; justify-content: flex-end; gap: 8rpx; }
+.nb-center { flex: 1; text-align: center; }
+.nb-title { font-size: 32rpx; font-weight: 600; color: #F2EEE8; }
+
+.nb-back {
+  width: 64rpx; height: 64rpx;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+}
+.nb-back-hover { background: rgba(255,255,255,0.06); }
+.nb-arrow {
+  width: 16rpx; height: 16rpx;
+  border-left: 3rpx solid #F2EEE8;
+  border-bottom: 3rpx solid #F2EEE8;
+  transform: rotate(45deg);
+  margin-left: 4rpx;
+}

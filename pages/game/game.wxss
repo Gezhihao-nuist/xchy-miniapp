@@ -1,0 +1,23 @@
+/* ── 陪玩 ── */
+.nav { display:flex; align-items:center; justify-content:center; padding-top:80rpx; padding-bottom:12rpx; }
+.filter-row { white-space:nowrap; padding-top:8rpx; padding-bottom:12rpx; }
+.chip { margin-right:12rpx; }
+
+.plist { display:flex; flex-direction:column; gap:14rpx; }
+.pli { display:flex; padding:24rpx 22rpx; }
+.pli-left { margin-right:20rpx; }
+.pli-avatar { width:100rpx; height:100rpx; border-radius:50%; display:flex; align-items:center; justify-content:center; position:relative; }
+.pli-initial { font-size:30rpx; font-weight:600; color:#F2EEE8; }
+.pli-dot { position:absolute; bottom:2rpx; right:2rpx; width:18rpx; height:18rpx; background:#7DAA92; border-radius:50%; border:3rpx solid #1C1A22; }
+.pli-mid { flex:1; min-width:0; }
+.pli-row { display:flex; align-items:center; gap:10rpx; margin-bottom:8rpx; }
+.pli-name { font-size:28rpx; font-weight:600; }
+.pli-badge { font-size:20rpx; }
+.pli-tags { display:flex; gap:8rpx; margin-bottom:8rpx; }
+.pli-tag { font-size:18rpx; color:#D4A76A; background:rgba(212,167,106,0.08); padding:2rpx 12rpx; border-radius:6rpx; }
+.pli-rank { display:block; margin-bottom:4rpx; }
+.pli-desc { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pli-right { text-align:right; min-width:120rpx; }
+.pli-price { font-size:30rpx; font-weight:700; display:block; }
+.pli-unit { display:block; margin-bottom:10rpx; }
+.pli-rating,.pli-orders { display:block; }

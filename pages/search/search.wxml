@@ -1,0 +1,17 @@
+<navbar title="搜索" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="search-bar px mt-16">
+    <view class="sb-wrap"><input class="sb-input" placeholder="搜索主播、服务…" placeholder-style="color:#3A3840" focus value="{{kw}}" bindinput="onInput"/></view>
+  </view>
+  <view wx:if="{{kw && !results.length}}" style="text-align:center;padding:120rpx 0;"><text class="t-dim">未找到"{{kw}}"相关结果</text></view>
+  <view class="sr-list px mt-24" wx:if="{{results.length}}">
+    <view class="sr-item card" wx:for="{{results}}" wx:key="id" bindtap="onTap" data-id="{{item.id}}" data-type="{{item.type}}">
+      <view class="sr-avatar" style="background:{{item.grad}};" wx:if="{{item.type==='streamer'}}"><text class="sr-init">{{item.init}}</text></view>
+      <view class="sr-icon" style="background:{{item.iconBg}};" wx:else><view class="sr-shape-{{item.shape}}"></view></view>
+      <view class="sr-body"><text class="sr-name">{{item.name}}</text><text class="sr-desc t-dim t-sm">{{item.desc}}</text></view>
+      <text class="sr-price t-warm" wx:if="{{item.price}}">¥{{item.price}}</text>
+      <text class="t-faint t-sm" wx:else>详情</text>
+    </view>
+  </view>
+</view>

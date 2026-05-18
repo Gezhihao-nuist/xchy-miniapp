@@ -1,0 +1,27 @@
+<navbar title="设置" showBack />
+<view class="bg-mesh"></view>
+<view class="pg">
+  <view class="st-card card mx mt-24">
+    <view class="st-row" bindtap="onTap" data-k="profile"><text>个人资料</text><text class="st-arrow">›</text></view>
+    <view class="st-row" bindtap="onTap" data-k="phone"><text>手机号</text><text class="st-val t-dim">{{phone}}</text></view>
+    <view class="st-row" bindtap="onTap" data-k="realname"><text>实名认证</text><text class="st-val t-warm">已认证</text></view>
+  </view>
+
+  <view class="st-card card mx mt-16">
+    <view class="st-row" bindtap="onTap" data-k="notify"><text>消息通知</text><view class="st-switch on"></view></view>
+    <view class="st-row" bindtap="onTap" data-k="voice"><text>语音设置</text><text class="st-arrow">›</text></view>
+    <view class="st-row" bindtap="onTap" data-k="privacy"><text>隐私设置</text><text class="st-arrow">›</text></view>
+    <view class="st-row" bindtap="onTap" data-k="blacklist"><text>黑名单管理</text><text class="st-arrow">›</text></view>
+  </view>
+
+  <view class="st-card card mx mt-16">
+    <view class="st-row" bindtap="onTap" data-k="cache"><text>清除缓存</text><text class="st-val t-dim">{{cache}}</text></view>
+    <view class="st-row" bindtap="onTap" data-k="version"><text>当前版本</text><text class="st-val t-dim">v1.0.0</text></view>
+    <view class="st-row" bindtap="onTap" data-k="agreement"><text>用户协议</text><text class="st-arrow">›</text></view>
+    <view class="st-row" bindtap="onTap" data-k="privacy_policy"><text>隐私政策</text><text class="st-arrow">›</text></view>
+  </view>
+
+  <view class="px mt-32">
+    <view class="btn btn-outline" style="width:100%;" bindtap="onLogout">退出登录</view>
+  </view>
+</view>

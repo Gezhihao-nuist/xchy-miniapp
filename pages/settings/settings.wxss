@@ -1,0 +1,24 @@
+.st-card { padding: 0; }
+.st-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30rpx 28rpx; border-bottom: 1rpx solid rgba(255,255,255,0.04);
+  font-size: 28rpx;
+}
+.st-row:last-child { border: none; }
+.st-arrow { font-size: 28rpx; color: #3A3840; }
+.st-val { font-size: 26rpx; }
+.st-switch {
+  width: 80rpx; height: 48rpx; border-radius: 24rpx;
+  background: rgba(255,255,255,0.08); position: relative;
+}
+.st-switch.on {
+  background: rgba(212,167,106,0.5);
+}
+.st-switch.on::after {
+  right: 4rpx;
+}
+.st-switch::after {
+  content: ''; position: absolute; top: 4rpx; left: 4rpx;
+  width: 40rpx; height: 40rpx; border-radius: 50%;
+  background: #fff; transition: all 0.25s;
+}

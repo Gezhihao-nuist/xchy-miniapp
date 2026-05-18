@@ -1,0 +1,15 @@
+.wl-hero { }
+.wl-actions { display: flex; justify-content: center; gap: 20rpx; }
+.wl-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24rpx 28rpx; border-bottom: 1rpx solid rgba(255,255,255,0.04);
+  font-size: 26rpx;
+}
+.wl-row:last-child { border: none; }
+.wl-row-left { display: flex; align-items: center; gap: 14rpx; }
+.wl-pm-icon { width: 44rpx; height: 44rpx; border-radius: 12rpx; }
+.wl-pm-wechat { background: #07C160; }
+.wl-pm-alipay { background: #1677FF; }
+.wl-pm-card { background: #D4A76A; }
+.wl-check { width: 40rpx; height: 40rpx; border-radius: 50%; border: 2rpx solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 22rpx; color: transparent; }
+.wl-check-on { background: #D4A76A; border-color: #D4A76A; color: #1A1410; }

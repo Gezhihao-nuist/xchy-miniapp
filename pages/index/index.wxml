@@ -1,0 +1,132 @@
+<!-- 星宸互娱 · 首页 -->
+<view class="bg-mesh"></view>
+
+<view class="pg">
+  <!-- ≡ 状态栏占位 -->
+  <view style="height:{{statusBarH}}px;"></view>
+
+  <!-- ≡ 顶栏 -->
+  <view class="nav px">
+    <view class="nav-left">
+      <image class="nav-logo" src="/images/logo.png" mode="aspectFit" wx:if="{{false}}"/>
+      <view class="nav-wordmark">
+        <text class="nav-wm-main">星宸互娱</text>
+        <text class="nav-wm-sub">重新定义陪伴式娱乐</text>
+      </view>
+    </view>
+    <view class="nav-right">
+      <view class="nav-btn" bindtap="onSearch">
+        <view class="nav-icon-search"></view>
+      </view>
+      <view class="nav-btn" bindtap="onMsg">
+        <view class="nav-icon-bell"></view>
+        <view wx:if="{{unread}}" class="nav-dot"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ≡ 英雄区 -->
+  <view class="hero mx mt-24">
+    <view class="hero-glow"></view>
+    <view class="hero-content">
+      <view class="hc-badge chip chip-on" style="font-size:20rpx;">新人专属</view>
+      <text class="hc-title">第一次的<text class="t-warm">陪伴</text></text>
+      <text class="hc-desc">9.9元 体验一场温暖的相遇</text>
+      <view class="hc-action mt-24">
+        <view class="btn btn-fill btn-sm" bindtap="onGameTap">开始体验</view>
+      </view>
+    </view>
+    <view class="hero-visual">
+      <view class="hv-ring"></view>
+      <view class="hv-inner"></view>
+      <view class="hv-dot" style="top:20rpx;right:40rpx;"></view>
+      <view class="hv-dot" style="bottom:30rpx;left:30rpx;"></view>
+    </view>
+  </view>
+
+  <!-- ≡ 三大入口 -->
+  <view class="triple px mt-32">
+    <view class="tr-card card-warm anim-appear anim-d1" bindtap="onGameTap">
+      <view class="trc-icon-box" style="background:rgba(212,167,106,0.12);">
+        <view class="trc-icon-crosshair"></view>
+      </view>
+      <text class="trc-name">陪玩服务</text>
+      <text class="trc-desc t-dim">游戏场景陪伴</text>
+      <text class="trc-tag t-warm">9.9元起</text>
+    </view>
+    <view class="tr-card card anim-appear anim-d2" bindtap="onCompanionTap">
+      <view class="trc-icon-box" style="background:rgba(123,152,174,0.10);">
+        <view class="trc-icon-voice"></view>
+      </view>
+      <text class="trc-name">陪伴服务</text>
+      <text class="trc-desc t-dim">情绪与生活</text>
+      <text class="trc-tag t-cool">10元起</text>
+    </view>
+    <view class="tr-card card anim-appear anim-d3" bindtap="onLocalTap">
+      <view class="trc-icon-box" style="background:rgba(196,139,139,0.10);">
+        <view class="trc-icon-pin"></view>
+      </view>
+      <text class="trc-name">地陪服务</text>
+      <text class="trc-desc t-dim">线下真实陪伴</text>
+      <text class="trc-tag t-rose">99元起</text>
+    </view>
+  </view>
+
+  <!-- ≡ 推荐主播 -->
+  <view class="sec-head px mt-32">
+    <text class="sh-title t-lg t-bold">推荐主播</text>
+    <text class="sh-more t-warm" bindtap="onGameTap">全部</text>
+  </view>
+
+  <scroll-view scroll-x class="streamer-scroll px" show-scrollbar="{{false}}">
+    <view class="st-card card anim-appear" wx:for="{{streamers}}" wx:key="id" style="animation-delay:{{0.05 + index*0.05}}s;" bindtap="onStreamer" data-id="{{item.id}}">
+      <view class="stc-avatar" style="background:{{item.grad}};">
+        <text class="stc-initial">{{item.init}}</text>
+        <view wx:if="{{item.online}}" class="stc-dot"></view>
+      </view>
+      <text class="stc-name">{{item.name}}</text>
+      <view class="stc-badge chip chip-on" wx:if="{{item.badge}}">{{item.badge}}</view>
+      <view class="stc-price">
+        <text class="stcp-amt t-warm">¥{{item.price}}</text>
+        <text class="stcp-unit t-faint">{{item.unit}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- ≡ 热门 -->
+  <view class="sec-head px mt-32">
+    <text class="sh-title t-lg t-bold">热门服务</text>
+  </view>
+  <view class="hot-list px">
+    <view class="hl-card card anim-appear" wx:for="{{hot}}" wx:key="id" style="animation-delay:{{index*0.06}}s;" bindtap="onHot" data-id="{{item.id}}" data-type="{{item.type}}">
+      <view class="hlc-left">
+        <view class="hlcl-icon" style="background:{{item.iconBg}};">
+          <view class="hlcl-shape-{{item.shape}}"></view>
+        </view>
+        <view class="hlcl-info">
+          <text class="hlcl-name">{{item.name}}</text>
+          <text class="hlcl-desc t-dim">{{item.desc}}</text>
+        </view>
+      </view>
+      <text class="hlc-price t-warm">¥{{item.price}}</text>
+    </view>
+  </view>
+
+  <!-- ≡ 信任 -->
+  <view class="trust mx mt-32 card" style="padding:28rpx 24rpx;">
+    <view class="trust-item">
+      <view class="ti-icon-check"></view>
+      <text>不满意免单</text>
+    </view>
+    <view class="trust-sep"></view>
+    <view class="trust-item">
+      <view class="ti-icon-shield"></view>
+      <text>五层监管</text>
+    </view>
+    <view class="trust-sep"></view>
+    <view class="trust-item">
+      <view class="ti-icon-eye"></view>
+      <text>全程追溯</text>
+    </view>
+  </view>
+</view>
